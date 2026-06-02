@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudySpark — Notas y Estudio Inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="logo">✨ StudySpark</div>
+        <div class="search-container">
+          <input id="search" placeholder="Buscar notas, etiquetas, materias..." />
+        </div>
+        <div class="top-actions">
+        <button id="toggle-theme" class="btn icon" title="Cambiar tema">🌓</button>
+        <button id="lofi-toggle" class="btn" title="Toggle Lo-Fi">🎧</button>
+        <div id="xp" class="xp">XP: <span>0</span></div>
+        <div id="avatar" class="avatar">😊</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="sidebar">
+          <div class="profile card glass">
+            <div class="avatar big">🦄</div>
+            <div class="profile-info">
+              <div class="name">Estudiante</div>
+              <div class="meta">Nivel <span id="level">1</span></div>
+            </div>
+          </div>
+
+          <nav class="nav card glass">
+            <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+            <button class="nav-btn" data-view="notes">Notas</button>
+            <button class="nav-btn" data-view="study">Estudiar</button>
+            <button class="nav-btn" data-view="calendar">Calendario</button>
+            <button class="nav-btn" data-view="settings">Ajustes</button>
+          </nav>
+
+          <div class="folders card glass">
+            <div class="folders-header">Materias</div>
+            <div id="subjects" class="subjects"></div>
+            <button id="add-subject" class="btn small">+ Añadir materia</button>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div id="dashboard" class="view active">
+            <div class="cards-grid">
+              <div class="card stats glass">
+                <h3>Progreso</h3>
+                <div class="stat">Tiempo estudiado: <span id="time-studied">0h</span></div>
+                <div class="stat">Racha diaria: <span id="streak">0</span></div>
+                <div class="stat">Notas: <span id="notes-count">0</span></div>
+              </div>
+              <div class="card quick-actions glass">
+                <h3>Acciones rápidas</h3>
+                <div class="buttons">
+                  <button id="new-note" class="btn">+ Nueva nota</button>
+                  <button id="generate-flashcards" class="btn">Generar flashcards</button>
+                  <button id="start-exam" class="btn">Modo examen</button>
+                </div>
+              </div>
+              <div class="card music glass">
+                <h3>Música</h3>
+                <div class="music-controls">Lo-Fi integrado (toggle en la parte superior)</div>
+              </div>
+            </div>
+
+            <div class="notes-preview card glass">
+              <h3>Últimas notas</h3>
+              <div id="recent-notes" class="recent-notes"></div>
+            </div>
+          </div>
+
+          <div id="notes" class="view">
+            <div class="notes-header card glass">
+              <input id="note-title" placeholder="Título de la nota" />
+              <select id="note-subject"></select>
+              <input id="note-tags" placeholder="Etiquetas (comas)" />
+              <button id="save-note" class="btn">Guardar</button>
+            </div>
+
+            <div class="editor card glass">
+              <div class="toolbar">
+                <button data-cmd="bold" class="btn icon">B</button>
+                <button data-cmd="italic" class="btn icon">I</button>
+                <button data-cmd="ul" class="btn icon">•</button>
+                <button data-cmd="insert-image" class="btn icon">🖼️</button>
+                <button data-cmd="highlight" class="btn icon">✴️</button>
+                <button id="insert-code" class="btn icon">{ }</button>
+              </div>
+              <div id="editor" class="editor-area" contenteditable="true" spellcheck="true"></div>
+            </div>
+
+            <div class="notes-list card glass">
+              <h3>Todas las notas</h3>
+              <div id="notes-list" class="notes-list-items"></div>
+            </div>
+          </div>
+
+          <div id="study" class="view">
+            <div class="study-header card glass">
+              <h2>Herramientas de estudio</h2>
+              <div class="study-actions">
+                <button id="study-flashcards" class="btn">Flashcards</button>
+                <button id="study-quiz" class="btn">Cuestionario</button>
+                <button id="study-exam" class="btn">Simulador Examen</button>
+              </div>
+            </div>
+
+            <div id="study-area" class="card glass study-area">
+              <div id="study-content">Selecciona una herramienta para empezar.</div>
+            </div>
+          </div>
+
+          <div id="calendar" class="view card glass">
+            <h3>Calendario (próximos exámenes)</h3>
+            <div id="calendar-area">No hay exámenes programados.</div>
+          </div>
+
+          <div id="settings" class="view card glass">
+            <h3>Ajustes</h3>
+            <div class="settings-grid">
+              <label>Color favorito: <input id="fav-color" type="color" value="#8b5cf6"></label>
+              <label>Modo: <select id="theme-select"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+              <label>Mostrar fondos: <input id="show-bg" type="checkbox" checked></label>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <audio id="lofi-audio" loop src=""></audio>
+      <div id="toast" class="toast"></div>
+
+      <!-- Floating quick-open button -->
+      <button id="open-browser" class="fab" title="Abrir en navegador">Abrir en navegador</button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
